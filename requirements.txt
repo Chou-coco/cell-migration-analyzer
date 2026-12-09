@@ -1,7 +1,5 @@
-Plaintext
-streamlit>=1.35.0
-opencv-python-headless>=4.9.0
-numpy>=1.26.0
-pandas>=2.2.0
-matplotlib>=3.8.0
-Pillow>=10.3.0
+opencv-python-headless
+numpy
+pandas
+matplotlib
+Pillow
