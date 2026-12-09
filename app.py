@@ -479,7 +479,7 @@ st.title("🔬 Chip Image Analysis")
 st.caption("支援自動解析 C / NF / CAF、週次重複組、左/中/右視野與天數（如 D3(48hr)），進行微柱對齊與細胞遷移定量")
 
 with st.sidebar:
-    st.header("⚙️ 1. 影像與比例尺設定")
+    st.header("1. 影像與比例尺設定")
     img_mode = st.selectbox(
         "顯微影像類型",
         ["純綠色螢光圖 (Pure GFP)", "明視野 + 綠色螢光疊圖 (Merged)"],
@@ -501,7 +501,7 @@ with st.sidebar:
     exclude_bottom_pct = st.slider("排除底部比例尺文字區比例 (%)", 0, 25, 12) / 100.0
 
     st.divider()
-    st.header("🎯 2. 細胞分割與遷移設定")
+    st.header("2. 細胞分割與遷移設定")
     direction = st.selectbox(
         "癌細胞跨越微柱的遷移方向",
         ["向下遷移 (上 → 下)", "向上遷移 (下 → 上)", "向右遷移 (左 → 右)", "向左遷移 (右 → 左)"],
@@ -514,9 +514,9 @@ with st.sidebar:
 # ==========================================
 # 步驟一：一次上傳所有照片並確認自動分類結果
 # ==========================================
-st.subheader("📂 步驟一：批量上傳實驗照片（自動解析組別、週次、左/中/右與天數）")
+st.subheader("步驟一：批量上傳實驗照片（自動解析組別、週次、左/中/右與天數）")
 st.info(
-    "💡 可直接全選多個資料夾或檔案一次拖曳上傳！系統會自動辨識檔名格式，例如：\n"
+    "可直接全選多個資料夾或檔案一次拖曳上傳！系統會自動辨識檔名格式，例如：\n"
     "• `C2-1_left_D3(48hr).tif` → **Control 組 / Week 2 / C2-1 / Left / Day 3**\n"
     "• `NF2_m_D1.png` → **NF 組 / Week 2 / NF2 / Middle / Day 1**\n"
     "• `CAF4_r_D3(48hr).tif` → **CAF 組 / Week 4 / CAF4 / Right / Day 3**"
@@ -572,7 +572,7 @@ series_list = sorted(df_active["Series_Key"].unique().tolist())
 # ==========================================
 # 步驟二：確認比例尺與設定微柱邊界基準線
 # ==========================================
-st.subheader("📏 步驟二：確認比例尺與微柱邊界基準線 (Baseline)")
+st.subheader("步驟二：確認比例尺與微柱邊界基準線 (Baseline)")
 
 if "baselines_dict" not in st.session_state:
     st.session_state["baselines_dict"] = {}
@@ -597,7 +597,7 @@ else:
     bar_w, um_per_px, bar_box = detect_scale_bar(ref_img, scale_corner, scale_um)
     if um_per_px is None:
         um_per_px = 1.0
-        st.error("⚠️ 未自動偵測到純白色比例尺！請於左側欄「手動覆寫比例尺像素寬度」，否則目前暫以 1.0 μm/px 計算。")
+        st.error("⚠️未自動偵測到純白色比例尺！請於左側欄「手動覆寫比例尺像素寬度」，否則目前暫以 1.0 μm/px 計算。")
     else:
         st.success(f"自動偵測比例尺成功：{bar_w} px = {scale_um} μm（解析度：**{um_per_px:.4f} μm/px**）")
 
@@ -618,7 +618,7 @@ with b_col1:
 with b_col2:
     st.write("")
     st.write("")
-    if st.button("📌 套用此基準線至全部視野", use_container_width=True):
+    if st.button("套用此基準線至全部視野", use_container_width=True):
         for s_key in series_list:
             st.session_state["baselines_dict"][s_key] = curr_baseline
         st.toast(f"已將基準線 ({curr_baseline} px) 套用至全部 {len(series_list)} 個視野！")
@@ -655,7 +655,7 @@ with c2:
 # 步驟三：執行全組別自動對齊與批次量化
 # ==========================================
 st.divider()
-if st.button("🚀 開始執行全自動微柱對齊與量化分析", type="primary", use_container_width=True):
+if st.button("開始執行自動微柱對齊與量化分析", type="primary", use_container_width=True):
     all_detail_rows = []
     all_cell_rows = []
     visual_records = {}
@@ -789,12 +789,12 @@ if st.button("🚀 開始執行全自動微柱對齊與量化分析", type="prim
         .fillna(0.0)
     )
 
-    st.success("✅ 全部分析完成！已整併重複組與左/中/右視野統計數據。")
+    st.success("✅全部分析完成！已整併重複組與左/中/右視野統計數據。")
 
     # ==========================================
     # 1. 量化數據總表與匯出
     # ==========================================
-    st.subheader("📊 1. 量化數據報表（供 Excel 與 GraphPad Prism 使用）")
+    st.subheader("1. 量化數據報表（供 Excel 與 GraphPad Prism 使用）")
     tab_t1, tab_t2 = st.tabs(["組別統計彙總表 (Mean ± SD)", "單張影像完整明細表 (含左/中/右與重複組)"])
 
     with tab_t1:
@@ -807,7 +807,7 @@ if st.button("🚀 開始執行全自動微柱對齊與量化分析", type="prim
     dl1, dl2, dl3 = st.columns(3)
     with dl1:
         st.download_button(
-            "⬇️ 下載組別統計彙總 (Group_Mean_SD.csv)",
+            "下載組別統計彙總 (Group_Mean_SD.csv)",
             data=df_grouped.to_csv(index=False).encode("utf-8-sig"),
             file_name="Chip_Analysis_Group_Summary.csv",
             mime="text/csv",
@@ -815,7 +815,7 @@ if st.button("🚀 開始執行全自動微柱對齊與量化分析", type="prim
         )
     with dl2:
         st.download_button(
-            "⬇️ 下載每張影像明細 (All_Images_Detail.csv)",
+            "下載每張影像明細 (All_Images_Detail.csv)",
             data=df_detail.to_csv(index=False).encode("utf-8-sig"),
             file_name="Chip_Analysis_All_Images.csv",
             mime="text/csv",
@@ -823,7 +823,7 @@ if st.button("🚀 開始執行全自動微柱對齊與量化分析", type="prim
         )
     with dl3:
         st.download_button(
-            "⬇️ 下載單細胞原始數據 (Single_Cells.csv)",
+            "下載單細胞原始數據 (Single_Cells.csv)",
             data=df_cells.to_csv(index=False).encode("utf-8-sig"),
             file_name="Chip_Analysis_Single_Cells.csv",
             mime="text/csv",
@@ -833,7 +833,7 @@ if st.button("🚀 開始執行全自動微柱對齊與量化分析", type="prim
     # ==========================================
     # 2. 自動繪製 4 合 1 論文規格定量趨勢圖 (含 Mean ± SD Error Bars)
     # ==========================================
-    st.subheader("📈 2. 自動生成量化趨勢圖（Mean ± SD, 300 DPI）")
+    st.subheader("2. 自動生成量化趨勢圖（Mean ± SD, 300 DPI）")
     metrics_to_plot = [
         ("Mean_Fluorescence_Intensity", "Mean Fluorescence Intensity (a.u.)", "Fluorescence Intensity"),
         ("Mean_Cell_Area_um2", "Individual Cell Area (μm²)", "Individual Cell Area"),
@@ -844,7 +844,7 @@ if st.button("🚀 開始執行全自動微柱對齊與量化分析", type="prim
     markers = {"Control": "o", "NF": "s", "CAF": "^", "Unknown": "d"}
 
     for wk_name, wk_df in df_grouped.groupby("Week"):
-        st.markdown(f"#### 📅 {wk_name}")
+        st.markdown(f"#### {wk_name}")
         fig, axes = plt.subplots(2, 2, figsize=(12, 9), dpi=300)
         axes = axes.flatten()
 
@@ -878,7 +878,7 @@ if st.button("🚀 開始執行全自動微柱對齊與量化分析", type="prim
         buf = io.BytesIO()
         fig.savefig(buf, format="png", dpi=300, bbox_inches="tight")
         st.download_button(
-            f"⬇️ 下載 {wk_name} 高解析度圖表 (300 DPI PNG)",
+            f"下載 {wk_name} 高解析度圖表 (300 DPI PNG)",
             data=buf.getvalue(),
             file_name=f"Chip_Analysis_{wk_name.replace(' ', '_')}_Charts.png",
             mime="image/png",
@@ -888,7 +888,7 @@ if st.button("🚀 開始執行全自動微柱對齊與量化分析", type="prim
     # ==========================================
     # 3. 逐視野微柱對齊與細胞分割視覺驗證
     # ==========================================
-    st.subheader("🔍 3. 各視野微柱對齊與細胞偵測視覺驗證")
+    st.subheader("3. 各視野微柱對齊與細胞偵測視覺驗證")
     st.caption("左圖：品紅 (首日基準) vs 青色 (當日)，微柱重合呈白色代表對齊準確。右圖：黃線為微柱基準線，紅框為跨介面遷移細胞。")
 
     inspect_series = st.selectbox("選擇要檢視對齊結果的晶片視野", options=series_list, key="vis_select")
