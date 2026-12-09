@@ -8,7 +8,7 @@ import streamlit as st
 from PIL import Image
 
 st.set_page_config(
-    page_title="3D 微流體細胞遷移與螢光自動分析平台",
+    page_title="Chip Image Analysis",
     layout="wide",
 )
 
